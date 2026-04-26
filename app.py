@@ -74,7 +74,8 @@ def _get_next_draw_dates(weekdays, draw_time_str, count=3):
     draw_hms = datetime.strptime(draw_time_str, "%H:%M:%S").time()
     results = []
     search_date = now.date()
-    for _ in range(count * 2):
+    max_search_days = (count // len(weekdays) + 2) * 7
+    for _ in range(max_search_days):
         check_dt = datetime.combine(search_date, draw_hms)
         if check_dt > now and search_date.weekday() in weekdays:
             results.append(check_dt)
