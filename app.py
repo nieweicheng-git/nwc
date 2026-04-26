@@ -38,6 +38,274 @@ DLT_FIRST_DATE = date(2007, 5, 30)
 
 WEEKDAY_SHORT = ["一", "二", "三", "四", "五", "六", "日"]
 
+RESPONSIVE_CSS = """
+<style>
+/* ========== 全局响应式基础 ========== */
+@media (max-width: 768px) {
+    .stApp .block-container {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        padding-top: 2rem !important;
+        max-width: 100% !important;
+    }
+    .stApp header { display: none !important; }
+    section[data-testid="stSidebarContent"] > div:first-child {
+        padding-top: 2rem !important;
+    }
+    [data-testid="stSidebar"] {
+        min-width: 200px !important;
+        max-width: 260px !important;
+    }
+    h1 { font-size: 1.3rem !important; }
+    h2, h3 { font-size: 1.1rem !important; }
+}
+
+/* ========== 开奖数据行 - 响应式卡片 ========== */
+.lottery-row {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    border-bottom: 1px solid #eee;
+    gap: 12px;
+    flex-wrap: nowrap;
+    overflow: hidden;
+}
+.lottery-row .row-period {
+    min-width: 58px;
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+.lottery-row .row-date {
+    min-width: 100px;
+    color: #1E90FF;
+    font-weight: bold;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+.lottery-row .row-balls {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-wrap: wrap;
+    flex: 1;
+    min-width: 0;
+}
+.lottery-row .row-pool {
+    color: #e17055;
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+/* 球号 - 响应式尺寸 */
+.ball-red, .ball-blue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    font-weight: bold;
+    margin: 1px 2px;
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+.ball-red { background: #FF4757; }
+.ball-blue { background: #4FACFE; }
+
+/* 表头行 */
+.lottery-header {
+    display: flex;
+    align-items: center;
+    padding: 8px 14px;
+    background: #f8f9fa;
+    font-weight: bold;
+    font-size: 13px;
+    gap: 12px;
+    border-bottom: 2px solid #ddd;
+}
+.lottery-header .hdr-period { min-width: 58px; }
+.lottery-header .hdr-date { min-width: 100px; }
+.lottery-header .hdr-pool { margin-left: auto; white-space: nowrap; }
+
+/* ========== 移动端卡片式布局 ========== */
+@media (max-width: 768px) {
+    .lottery-row {
+        flex-wrap: wrap;
+        padding: 10px 10px;
+        gap: 6px;
+    }
+    .lottery-row .row-period {
+        min-width: auto;
+        font-size: 13px;
+    }
+    .lottery-row .row-date {
+        min-width: auto;
+        font-size: 12px;
+    }
+    .lottery-row .row-balls {
+        order: 3;
+        width: 100%;
+        gap: 2px;
+        padding-top: 4px;
+    }
+    .lottery-row .row-pool {
+        order: 2;
+        margin-left: auto;
+        font-size: 12px;
+    }
+    .ball-red, .ball-blue {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+        margin: 1px 1px;
+    }
+    .lottery-header {
+        font-size: 12px;
+        padding: 6px 10px;
+        gap: 8px;
+    }
+    .lottery-header .hdr-period { min-width: auto; }
+    .lottery-header .hdr-date { min-width: auto; }
+}
+
+/* ========== 超小屏幕 (<375px) ========== */
+@media (max-width: 374px) {
+    .lottery-row {
+        padding: 8px 6px;
+        gap: 4px;
+    }
+    .lottery-row .row-period { font-size: 12px; }
+    .lottery-row .row-date { font-size: 11px; }
+    .lottery-row .row-pool { font-size: 11px; }
+    .ball-red, .ball-blue {
+        width: 26px;
+        height: 26px;
+        font-size: 11px;
+        margin: 1px;
+    }
+}
+
+/* ========== 开奖时间卡片 ========== */
+.draw-card {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+.draw-card-title {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+.draw-card-item {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+@media (max-width: 768px) {
+    .draw-card {
+        padding: 10px 12px;
+        border-radius: 8px;
+    }
+    .draw-card-title { font-size: 14px; margin-bottom: 6px; }
+    .draw-card-item { font-size: 12px; margin-bottom: 3px; }
+}
+
+/* ========== 热号进度条 ========== */
+.hot-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+.hot-ball {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+.hot-ball-red { background: linear-gradient(135deg, #FF6B6B, #FF4757); }
+.hot-ball-blue { background: linear-gradient(135deg, #4FACFE, #00F2FE); }
+.hot-bar-track {
+    flex: 1;
+    background: #f0f0f0;
+    border-radius: 6px;
+    height: 28px;
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+}
+.hot-bar-fill-red {
+    height: 100%;
+    background: linear-gradient(90deg, #FF6B6B, #FF4757);
+    border-radius: 6px;
+}
+.hot-bar-fill-blue {
+    height: 100%;
+    background: linear-gradient(90deg, #4FACFE, #00F2FE);
+    border-radius: 6px;
+}
+.hot-bar-label {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+@media (max-width: 768px) {
+    .hot-ball {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+        margin-right: 8px;
+    }
+    .hot-bar-track { height: 24px; }
+    .hot-bar-label { font-size: 11px; right: 6px; }
+}
+
+/* ========== 分页组件 ========== */
+@media (max-width: 768px) {
+    .pagination-info { font-size: 12px !important; }
+    .page-indicator { font-size: 13px !important; }
+    button[kind="header"] { min-height: 44px !important; }
+    .stButton > button { min-height: 44px !important; min-width: 44px !important; }
+    .stSelectbox > div > div { min-height: 44px !important; }
+    .stSlider { padding: 0.5rem 0 !important; }
+    .stDownloadButton > button { min-height: 44px !important; width: 100% !important; }
+}
+
+/* ========== Streamlit列布局移动端堆叠 ========== */
+@media (max-width: 768px) {
+    div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {
+        width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+}
+
+/* ========== 日期选择器 ========== */
+@media (max-width: 768px) {
+    .stDateInput > div > div > input {
+        font-size: 14px !important;
+        min-height: 44px !important;
+    }
+}
+</style>
+"""
+
 
 def _format_date_with_weekday(date_str):
     try:
@@ -522,86 +790,51 @@ def _extract_date_str(date_val):
     return s.strip()
 
 
+def _build_balls_html(numbers, ball_class, separator):
+    parts = str(numbers).split(separator) if separator == ',' else str(numbers).split()
+    return ''.join(
+        f'<span class="{ball_class}">{n.strip()}</span>'
+        for n in parts if n.strip()
+    )
+
+
 def _render_lottery_table(df, lottery_type):
     if df.empty:
         st.warning("暂无数据")
         return
 
-    if lottery_type == "双色球":
-        for _, row in df.iterrows():
-            period = row.get('期号', '')
-            date_str = row.get('开奖日期', '')
-            red_str = str(row.get('红球', ''))
-            blue_str = str(row.get('蓝球', ''))
-            pool = _format_pool_money(row.get('奖池金额', ''))
+    for _, row in df.iterrows():
+        period = row.get('期号', '')
+        date_str = row.get('开奖日期', '')
+        pool = _format_pool_money(row.get('奖池金额', ''))
 
-            red_balls = ''.join(
-                f'<span style="display:inline-flex;align-items:center;justify-content:center;'
-                f'width:32px;height:32px;border-radius:50%;background:#FF4757;color:white;'
-                f'font-weight:bold;font-size:14px;margin:0 3px;">{n}</span>'
-                for n in red_str.split(',')
-            )
-            blue_balls = ''.join(
-                f'<span style="display:inline-flex;align-items:center;justify-content:center;'
-                f'width:32px;height:32px;border-radius:50%;background:#4FACFE;color:white;'
-                f'font-weight:bold;font-size:14px;margin:0 3px;">{n}</span>'
-                for n in blue_str.split(',')
-            )
+        if lottery_type == "双色球":
+            red_html = _build_balls_html(row.get('红球', ''), 'ball-red', ',')
+            blue_html = _build_balls_html(row.get('蓝球', ''), 'ball-blue', ',')
+        else:
+            red_html = _build_balls_html(row.get('前区', ''), 'ball-red', ' ')
+            blue_html = _build_balls_html(row.get('后区', ''), 'ball-blue', ' ')
 
-            st.markdown(
-                f'<div style="display:flex;align-items:center;padding:10px 14px;'
-                f'border-bottom:1px solid #eee;gap:16px;">'
-                f'<span style="min-width:70px;font-weight:600;color:#333;font-size:14px;">{period}</span>'
-                f'<span style="min-width:120px;color:#1E90FF;font-weight:bold;font-size:13px;">{date_str}</span>'
-                f'<span style="display:flex;align-items:center;gap:2px;">{red_balls}{blue_balls}</span>'
-                f'<span style="margin-left:auto;color:#e17055;font-weight:600;font-size:13px;white-space:nowrap;">'
-                f'💰 {pool}</span>'
-                f'</div>',
-                unsafe_allow_html=True,
-            )
-    else:
-        for _, row in df.iterrows():
-            period = row.get('期号', '')
-            date_str = row.get('开奖日期', '')
-            front_str = str(row.get('前区', ''))
-            back_str = str(row.get('后区', ''))
-            pool = _format_pool_money(row.get('奖池金额', ''))
-
-            front_balls = ''.join(
-                f'<span style="display:inline-flex;align-items:center;justify-content:center;'
-                f'width:32px;height:32px;border-radius:50%;background:#FF4757;color:white;'
-                f'font-weight:bold;font-size:14px;margin:0 3px;">{n}</span>'
-                for n in front_str.split()
-            )
-            back_balls = ''.join(
-                f'<span style="display:inline-flex;align-items:center;justify-content:center;'
-                f'width:32px;height:32px;border-radius:50%;background:#4FACFE;color:white;'
-                f'font-weight:bold;font-size:14px;margin:0 3px;">{n}</span>'
-                for n in back_str.split()
-            )
-
-            st.markdown(
-                f'<div style="display:flex;align-items:center;padding:10px 14px;'
-                f'border-bottom:1px solid #eee;gap:16px;">'
-                f'<span style="min-width:70px;font-weight:600;color:#333;font-size:14px;">{period}</span>'
-                f'<span style="min-width:120px;color:#1E90FF;font-weight:bold;font-size:13px;">{date_str}</span>'
-                f'<span style="display:flex;align-items:center;gap:2px;">{front_balls}{back_balls}</span>'
-                f'<span style="margin-left:auto;color:#e17055;font-weight:600;font-size:13px;white-space:nowrap;">'
-                f'💰 {pool}</span>'
-                f'</div>',
-                unsafe_allow_html=True,
-            )
+        st.markdown(
+            f'<div class="lottery-row">'
+            f'<span class="row-period">{period}</span>'
+            f'<span class="row-date">{date_str}</span>'
+            f'<span class="row-balls">{red_html}{blue_html}</span>'
+            f'<span class="row-pool">💰 {pool}</span>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
 
 
 def _render_pagination(total_records, page_size, current_page, key_prefix):
     total_pages = max(1, (total_records + page_size - 1) // page_size)
     current_page = min(current_page, total_pages)
 
-    nav_cols = st.columns([1, 1, 2, 1, 1, 1])
+    nav_cols = st.columns([1, 1, 2, 1, 1])
 
     with nav_cols[0]:
         st.markdown(
-            f'<div style="display:flex;align-items:center;height:36px;">'
+            f'<div class="pagination-info" style="display:flex;align-items:center;height:36px;">'
             f'<span style="font-size:13px;color:#666;">共 <b style="color:#333;">{total_records}</b> 条</span>'
             f'</div>',
             unsafe_allow_html=True,
@@ -632,7 +865,7 @@ def _render_pagination(total_records, page_size, current_page, key_prefix):
                 st.rerun()
         with btn_cols[2]:
             st.markdown(
-                f'<div style="text-align:center;font-size:15px;font-weight:600;color:#333;'
+                f'<div class="page-indicator" style="text-align:center;font-size:15px;font-weight:600;color:#333;'
                 f'padding-top:4px;">第 {current_page} / {total_pages} 页</div>',
                 unsafe_allow_html=True,
             )
@@ -651,9 +884,6 @@ def _render_pagination(total_records, page_size, current_page, key_prefix):
     with nav_cols[4]:
         pass
 
-    with nav_cols[5]:
-        pass
-
     return current_page
 
 
@@ -668,15 +898,11 @@ def _render_hot_numbers_vertical(freq_df, label, top_n=5):
         count = int(row['出现次数'])
         bar_width = min(count / top['出现次数'].max() * 100, 100)
         st.markdown(
-            f'<div style="display:flex;align-items:center;margin-bottom:8px;">'
-            f'<span style="display:inline-flex;align-items:center;justify-content:center;'
-            f'width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FF6B6B,#FF4757);'
-            f'color:white;font-weight:bold;font-size:16px;margin-right:12px;flex-shrink:0;">{num}</span>'
-            f'<div style="flex:1;background:#f0f0f0;border-radius:6px;height:28px;position:relative;overflow:hidden;">'
-            f'<div style="width:{bar_width}%;height:100%;background:linear-gradient(90deg,#FF6B6B,#FF4757);'
-            f'border-radius:6px;"></div>'
-            f'<span style="position:absolute;right:8px;top:50%;transform:translateY(-50%);'
-            f'font-size:13px;font-weight:600;color:#333;">{count}次</span>'
+            f'<div class="hot-row">'
+            f'<span class="hot-ball hot-ball-red">{num}</span>'
+            f'<div class="hot-bar-track">'
+            f'<div class="hot-bar-fill-red" style="width:{bar_width}%;"></div>'
+            f'<span class="hot-bar-label">{count}次</span>'
             f'</div></div>',
             unsafe_allow_html=True,
         )
@@ -693,21 +919,19 @@ def _render_hot_numbers_vertical_blue(freq_df, label, top_n=3):
         count = int(row['出现次数'])
         bar_width = min(count / top['出现次数'].max() * 100, 100)
         st.markdown(
-            f'<div style="display:flex;align-items:center;margin-bottom:8px;">'
-            f'<span style="display:inline-flex;align-items:center;justify-content:center;'
-            f'width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#4FACFE,#00F2FE);'
-            f'color:white;font-weight:bold;font-size:16px;margin-right:12px;flex-shrink:0;">{num}</span>'
-            f'<div style="flex:1;background:#f0f0f0;border-radius:6px;height:28px;position:relative;overflow:hidden;">'
-            f'<div style="width:{bar_width}%;height:100%;background:linear-gradient(90deg,#4FACFE,#00F2FE);'
-            f'border-radius:6px;"></div>'
-            f'<span style="position:absolute;right:8px;top:50%;transform:translateY(-50%);'
-            f'font-size:13px;font-weight:600;color:#333;">{count}次</span>'
+            f'<div class="hot-row">'
+            f'<span class="hot-ball hot-ball-blue">{num}</span>'
+            f'<div class="hot-bar-track">'
+            f'<div class="hot-bar-fill-blue" style="width:{bar_width}%;"></div>'
+            f'<span class="hot-bar-label">{count}次</span>'
             f'</div></div>',
             unsafe_allow_html=True,
         )
 
 
 st.set_page_config(page_title="彩票历史数据分析系统", layout="wide")
+
+st.markdown(RESPONSIVE_CSS, unsafe_allow_html=True)
 
 if 'current_page' not in st.session_state:
     st.session_state.current_page = 1
@@ -776,10 +1000,9 @@ for i, dt in enumerate(next_draws, 1):
     )
 
 st.markdown(
-    f'<div style="background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:16px 20px;'
-    f'border-radius:12px;margin-bottom:16px;">'
-    f'<div style="font-weight:bold;font-size:16px;margin-bottom:8px;">🗓️ {draw_label} 未来3次开奖时间</div>'
-    + "".join(f'<div style="font-size:14px;margin-bottom:4px;">📌 {line}</div>' for line in next_draw_lines)
+    f'<div class="draw-card">'
+    f'<div class="draw-card-title">🗓️ {draw_label} 未来3次开奖时间</div>'
+    + "".join(f'<div class="draw-card-item">📌 {line}</div>' for line in next_draw_lines)
     + f'</div>',
     unsafe_allow_html=True,
 )
@@ -838,8 +1061,15 @@ col1, col2 = st.columns([2, 1])
 with col1:
     st.subheader(f"📅 {lottery_choice} 往期开奖数据")
 
-    header_cols = '<div style="display:flex;align-items:center;padding:8px 14px;background:#f8f9fa;font-weight:bold;font-size:13px;gap:16px;border-bottom:2px solid #ddd;"><span style="min-width:70px;">期号</span><span style="min-width:120px;">开奖日期</span><span>开奖号码</span><span style="margin-left:auto;white-space:nowrap;">奖池金额（元）</span></div>'
-    st.markdown(header_cols, unsafe_allow_html=True)
+    st.markdown(
+        '<div class="lottery-header">'
+        '<span class="hdr-period">期号</span>'
+        '<span class="hdr-date">开奖日期</span>'
+        '<span>开奖号码</span>'
+        '<span class="hdr-pool">奖池金额（元）</span>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
     _render_lottery_table(page_df, lottery_choice)
 
     current_page = _render_pagination(total_records, page_size, current_page, key_prefix=lottery_choice)
